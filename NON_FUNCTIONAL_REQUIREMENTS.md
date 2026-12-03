@@ -19,7 +19,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-PERF-2 | Round resolution (bots act + engine settle + broadcast) | ≤ 100 ms server time with 16 seats | Timer around the settle path in a Vitest run |
 | NFR-PERF-3 | First load of the SPA on a phone over LAN | Interactive in ≤ 3 s; JS ≤ 300 KB gzip | `vite build` size report; phone stopwatch |
 | NFR-PERF-4 | Animations and timers | 60 fps on a mid-range phone; honour `prefers-reduced-motion` | Browser performance panel with both motion settings |
-| NFR-PERF-5 | Narration and audio start after pressing play | ≤ 500 ms; clips ≤ 250 KB each | File sizes; manual check on a phone |
+| NFR-PERF-5 | English narration starts after pressing Play | First clip starts in ≤ 500 ms on local Wi-Fi. Each clip is ≤ 250 KB. | Check file sizes and time a cold start on a phone. |
 | NFR-PERF-6 | Client messages per socket | ≤ 20 per second; excess dropped with an error code | Durable Object test that floods one socket |
 
 ## Capacity and scalability
@@ -63,10 +63,12 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-UX-1 | Screen sizes | Phone from 360 px, PC up to 1920 px, TV at 1920×1080 read from 3 m; no horizontal scroll | Device emulation at 360, 1440 and 1920 px |
 | NFR-UX-2 | Accessibility | WCAG 2.2 AA contrast; keyboard reachable; labelled icon buttons; state never shown by colour alone | axe scan; keyboard-only playthrough |
 | NFR-UX-3 | Design system | `DESIGN.md` is the visual source of truth: tokens on `:root`, dark and light mode, indigo only for interactive elements | Visual review in both schemes |
-| NFR-UX-4 | Onboarding | A new player understands the rules in ≤ 2 minutes: written rules and a rules video on entering a room | Hallway test with one new player |
+| NFR-UX-4 | Onboarding | A new player understands the rules in ≤ 2 minutes. How to Play opens on entering a room and remains available from the lobby and during play. It includes written rules and an animated walkthrough. | Hallway test with one new player. Open How to Play again during a game. |
 | NFR-UX-5 | Dialogs | Every pop-up closes with Close, Escape and a click outside, except the one-time rules gate | Manual check per dialog |
 | NFR-UX-6 | Touch targets | ≥ 44×44 px on phones | Device emulation measurement |
 | NFR-UX-7 | Favicon | Transparent background, legible on light and dark tabs; 16, 32 and 48 px | Inspect the served icon on both surfaces |
+| NFR-UX-8 | Animated How to Play walkthrough | Use short, captioned, in-app scenes to demonstrate the first action, a worked round, and how the game ends and scores. Show what changes on screen as the player acts. | Review the scenes against `GAME_RULES.md` and watch a complete walkthrough at phone width. |
+| NFR-UX-9 | Walkthrough playback | Start paused. Provide keyboard-accessible play, pause, replay and scene selection. Let players mute narration. Stop playback on close. Under `prefers-reduced-motion`, use static scene states with the same captions and controls. | Exercise playback, scene changes and close by keyboard. Repeat with reduced motion enabled. |
 
 ## Localization
 
@@ -78,6 +80,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-L10N-4 | Game language lock | Once a game starts, every screen uses the host's game language | Room test with mixed device languages |
 | NFR-L10N-5 | Formatting | Numbers, money, times and percentages use `Intl` per locale | Formatter unit tests |
 | NFR-L10N-6 | Review of machine-written text | Every new non-English string is listed for native-speaker review before a party | Generated review file checked by the gate |
+| NFR-L10N-7 | Captioned English narration | Use the English `ex.s1`, `ex.s2`, … captions as the narration script. Keep the matching caption visible throughout each clip. Advance after the clip or, when audio is unavailable, after enough time to read the caption. Languages without recordings use their own captions. | Play the English clips with captions, including after a scene jump if available. Check a missing clip and a language without recordings. |
 
 ## Maintainability and code quality
 
@@ -129,7 +132,7 @@ An AI agent can play a whole game with no browser, under the same rules and info
 
 | ID | Requirement | Target | Check |
 | --- | --- | --- | --- |
-| NFR-LIC-1 | Generated audio | Narration and audio generated once, stored locally, listed with voice, model and date in `NARRATION.md` | File list matches the manifest |
+| NFR-LIC-1 | Generate and bundle English narration | Generate one MP3 per approved English caption with ElevenLabs. Serve the clips as local app assets and record the caption keys, paths, voice, model and generation date in `NARRATION.md`. Regenerate affected clips when captions change. | Verify that every English scene has a clip and manifest entry. Play the walkthrough on an offline LAN. |
 | NFR-LIC-2 | Generator terms | The generator's plan and attribution rules cover the intended distribution | Terms checked when the plan changes |
 | NFR-LIC-3 | Original content | Credit the inspiration (none); no copied names, art or music | Review names and assets before release |
 | NFR-LIC-4 | Fonts and libraries | Every bundled font and package licence allows redistribution; listed in `THIRD_PARTY.md` | `node scripts/third-party.mjs --check` |
@@ -137,7 +140,7 @@ An AI agent can play a whole game with no browser, under the same rules and info
 
 ## Quality gate
 
-`npm run check` runs, stopping at the first failure (target ≤ 3 minutes): typecheck, engine tests (Vitest, Node), Durable Object tests (workerd), `vite build`, Playwright end-to-end game, NFR render check, third-party list check, translation review check and a TruffleHog scan. CI runs the same command on every pull request.
+`npm run check` runs, stopping at the first failure (target ≤ 3 minutes): typecheck, engine tests (Vitest, Node), Durable Object tests (workerd), `vite build`, Playwright end-to-end game, NFR render check, third-party list check, translation review check and a TruffleHog scan. CI runs the same command on every pull request. The narration check verifies the shipped English clips against the scene keys and size limit. Generation happens before CI and playback, so neither needs a generator key.
 
 - Coverage floors: engine ≥ 90% lines; viewer projection 100% branches.
 - End-to-end: one scripted game with a host, two players and a TV; every WebSocket frame scanned.

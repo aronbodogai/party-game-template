@@ -26,3 +26,4 @@ Platform defaults carried over from Mystery Stock Market and Time Budget. They h
 - **Tests:** Vitest for the engine (Node) and the Worker (`@cloudflare/vitest-pool-workers`, workerd); Playwright for one end-to-end game with WebSocket frame scanning.
 - **Deploy:** Cloudflare Workers Builds deploys `main`; GitHub Actions runs the `quality` check required to merge.
 - **UI:** dark and light themes from `prefers-color-scheme` with a saved override; up/down and state always carry an arrow or text, never colour alone.
+- **How to Play (owner's call, 2026-12-03):** new games default to an animated, captioned walkthrough and generated English narration, following the scene-based approach in Mystery Stock Market and Time Budget.

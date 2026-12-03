@@ -65,8 +65,8 @@ everything is public.
 - **Required languages:** en, hu (add/remove)
 - **Optional languages:** ko
 - **Same language for the whole table once a game starts?** yes / no
-- **Narrated rules walkthrough:** yes / no
-- **Rules video:** yes / no
+- **Generated English narration:** yes by default. Write one English caption per scene and generate matching clips. Other languages need localized captions, with recordings optional.
+- **Animated How to Play walkthrough:** yes by default. Specify the first player action, one worked round and the scoring or ending to illustrate.
 - **Must work with no internet on the LAN:** yes / no
 - **Visual mood:** a few words for DESIGN.md
 
