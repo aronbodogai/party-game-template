@@ -30,6 +30,28 @@ test('conditions drop sections the game does not need', () => {
   assert.doesNotMatch(out, /Pair a TV/);
 });
 
+test('How to Play keeps written rules and renders animation and narration independently', () => {
+  const defaults = profile();
+  const full = render(baseline, defaults);
+  assert.match(full, /written rules and an animated walkthrough/);
+  assert.match(full, /NFR-LIC-1 \| Generate and bundle English narration/);
+  assert.match(full, /NFR-UX-9 \| Walkthrough playback/);
+  assert.doesNotMatch(full, /Provide play, pause and replay controls in How to Play/);
+
+  const animated = render(baseline, { ...defaults, narration: false });
+  assert.match(animated, /NFR-UX-8 \| Animated How to Play walkthrough/);
+  assert.doesNotMatch(animated, /NFR-LIC-1|NFR-L10N-7|NFR-PERF-5/);
+
+  const narrated = render(baseline, { ...defaults, rulesVideo: false });
+  assert.match(narrated, /NFR-LIC-1 \| Generate and bundle English narration/);
+  assert.match(narrated, /Provide play, pause and replay controls in How to Play/);
+  assert.doesNotMatch(narrated, /NFR-UX-8|NFR-UX-9/);
+
+  const written = render(baseline, { ...defaults, narration: false, rulesVideo: false });
+  assert.match(written, /It includes written rules\./);
+  assert.doesNotMatch(written, /NFR-UX-8|NFR-UX-9|NFR-LIC-1|NFR-L10N-7|NFR-PERF-5/);
+});
+
 test('an override replaces cells, marks the row and is listed with its reason', () => {
   const p = profile();
   p.nfrOverrides = { 'NFR-PERF-1': { target: 'p95 ≤ 100 ms', reason: 'GAME_RULES §Timing: reflex rounds' } };
