@@ -22,7 +22,7 @@ Map the rules to `game.profile.json`:
 
 | Rules section | Profile keys |
 | --- | --- |
-| §1 Summary | `name`, `slug` (kebab-case), `domain`, `inspiration` |
+| §1 Summary | `name`, `slug` (kebab-case), `domain` (`<slug>.aroncreates.com` unless the rules name another subdomain), `inspiration` |
 | §2 Table | `players`, `spectators`, `tv`, `bots`, `mcp` |
 | §3 Flow and timing | `rounds.count`, `rounds.hardCap`, `maxGameHours`, `timing`, `latencyP95Ms`, `settleBudgetMs` |
 | §4.4 Randomness | `seededRandomness` |
@@ -58,4 +58,4 @@ The renderer fails on unknown IDs, missing reasons, unresolved placeholders and 
 
 ## 5. Present
 
-Show the owner: the profile values, the overrides table from the bottom of `NON_FUNCTIONAL_REQUIREMENTS.md`, and the open questions left. Wait for approval before scaffolding the app (`src/engine`, `src/shared`, `src/worker`, `src/client`), which is major work. Plan the scaffold so the engine and the `/mcp` tools land first: the first milestone is done when subagents finish a game through MCP (`playtest` skill), before any browser UI.
+Show the owner: the profile values, the overrides table from the bottom of `NON_FUNCTIONAL_REQUIREMENTS.md`, and the open questions left. Wait for approval before scaffolding the app (`src/engine`, `src/shared`, `src/worker`, `src/client`), which is major work. Plan the scaffold so the engine and the `/mcp` tools land first: the first milestone is done when subagents finish a game through MCP (`playtest` skill), before any browser UI. In `wrangler.jsonc`, serve the production domain as a Workers custom domain: `"routes": [{ "pattern": "<domain>", "custom_domain": true }]`, `"workers_dev": false`, and `PUBLIC_ORIGIN` = `https://<domain>` in the Cloudflare build variables.

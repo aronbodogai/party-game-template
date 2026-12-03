@@ -21,7 +21,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 
 - **Stack:** Cloudflare Worker + SQLite-backed Durable Objects (WebSocket Hibernation API, alarms), run locally through Vite + `@cloudflare/vite-plugin` (workerd); React SPA; a pure TypeScript game engine shared by client and server; zod for the wire protocol.
 - **Table size (from the rules):** {{players.min}}–{{players.max}} seats, up to {{spectators.max}} spectators<!-- if tv.enabled --> and {{tv.max}} TV displays<!-- endif --> per room. Timing model: `{{timing}}`.
-- **Production domain:** `{{domain}}` (stage 2). Current stage: {{stage}}.
+- **Production domain:** `https://{{domain}}`, a subdomain of `aroncreates.com` (stage 2). Current stage: {{stage}}.
 - **Out of scope:** payments, analytics, accounts for browser play.
 - Each requirement has an ID (`NFR-<area>-<n>`), a measurable target and how it is checked.
 
@@ -134,6 +134,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 <!-- if offlineLan -->
 | NFR-ENV-6 | Offline LAN play | A party works with no internet: fonts, audio and scripts served locally | Disconnect the uplink and play a round |
 <!-- endif -->
+| NFR-ENV-7 | Hosting | From stage 2 the Worker serves `https://{{domain}}` as a Workers custom domain on the `aroncreates.com` zone; `workers_dev` is off and `PUBLIC_ORIGIN` is `https://{{domain}}` | After the first deploy, `https://{{domain}}` loads with a valid certificate and join links and QR codes use it |
 
 ## Headless mode and AI-agent access (MCP)
 
