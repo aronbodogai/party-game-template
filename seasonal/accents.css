@@ -1,0 +1,17 @@
+/* Put data-seasonal-theme on the wrapper of the lobby/join card, not the board. */
+[data-seasonal-theme] {
+  --season-strip: linear-gradient(90deg, #dd3454 33%, #fff 33% 66%, #228652 66%);
+  background-image: var(--season-strip);
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+  background-position: top;
+}
+[data-seasonal-theme="easter"] {
+  --season-strip: repeating-linear-gradient(115deg, #dba6ec 0 18px, #f8d582 18px 36px, #8ce2b8 36px 54px);
+}
+[data-seasonal-theme="halloween"] {
+  --season-strip: repeating-linear-gradient(115deg, #f69a47 0 18px, #8758bf 18px 36px);
+}
+[data-seasonal-theme="year-end"] {
+  --season-strip: repeating-linear-gradient(115deg, #8bd1ec 0 18px, #edd88d 18px 36px, #527a99 36px 54px);
+}
