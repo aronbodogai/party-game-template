@@ -13,13 +13,52 @@ function easterSunday(y) {
   return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1);
 }
 
-// Priority is declaration order: first eligible event wins. No stacking.
+const nthWeekday = (day, weekday, wanted, nth) => weekday === wanted && Math.ceil(day / 7) === nth;
+const lunarNewYear = { 2026: '02-17', 2027: '02-06', 2028: '01-26', 2029: '02-13', 2030: '02-03' };
+const oktoberfest = { 2026: [919, 1004], 2027: [918, 1003] };
+const between = (value, start, end) => value >= start && value <= end;
+function parseDay(value, year) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number(value.slice(0, 4)) !== year) return NaN;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? date.getTime() : NaN;
+}
+function inWindow(window, year, civil) {
+  return Array.isArray(window) && window.length === 2 && between(civil, parseDay(window[0], year), parseDay(window[1], year));
+}
+
+// First eligible event wins; one-day observances beat longer decorative windows.
 const events = [
+  { id: 'eid-al-fitr', matches: ({ region, year, md }) => region === 'SA' && year === 2026 && between(md, 320, 322) },
   { id: 'hungary-august-20', matches: ({ md, region }) => region === 'HU' && md === 820 },
-  { id: 'easter', matches: ({ civil, year }) => Math.abs(civil - easterSunday(year)) <= dayMillis },
+  { id: 'new-year', matches: ({ md }) => md === 1231 || md === 101 },
   { id: 'halloween', matches: ({ md }) => md === 1031 },
-  { id: 'year-end', matches: ({ md }) => md >= 1224 || md === 101 },
+  { id: 'st-patricks', matches: ({ md }) => md === 317 },
+  { id: 'valentines', matches: ({ md }) => md === 214 },
+  { id: 'april-fools', matches: ({ md }) => md === 401 },
+  { id: 'mothers-day', matches: ({ region, month, day, weekday, civil, year }) =>
+    region === 'GB' || region === 'IE' ? civil === easterSunday(year) - 21 * dayMillis :
+      month === 5 && (region === 'HU' ? nthWeekday(day, weekday, 0, 1) :
+        ['US', 'CA', 'DE', 'AU', 'NZ'].includes(region) && nthWeekday(day, weekday, 0, 2)) },
+  { id: 'may-day', matches: ({ region, month, day, weekday, md }) => ['US', 'CA'].includes(region)
+    ? month === 9 && nthWeekday(day, weekday, 1, 1)
+    : ['HU','DE','FR','AT','IT','ES','SE','FI','CN','HK','TW','SG'].includes(region) && md === 501 },
+  { id: 'thanksgiving', matches: ({ region, month, day, weekday }) =>
+    (region === 'US' && month === 11 && nthWeekday(day, weekday, 4, 4)) ||
+    (region === 'CA' && month === 10 && nthWeekday(day, weekday, 1, 2)) },
+  { id: 'midsummer', matches: ({ region, month, day, weekday }) => ['SE', 'FI'].includes(region) && month === 6 &&
+    ((weekday === 5 && between(day, 19, 25)) || (weekday === 6 && between(day, 20, 26))) },
+  { id: 'easter', matches: ({ civil, year }) => Math.abs(civil - easterSunday(year)) <= dayMillis },
+  { id: 'lunar-new-year', matches: ({ year, civil, region }) => {
+    if (!['CN','HK','TW','SG'].includes(region) || !Object.hasOwn(lunarNewYear, year)) return false;
+    const start = parseDay(`${year}-${lunarNewYear[year]}`, year);
+    return between(civil, start, start + 2 * dayMillis);
+  } },
+  { id: 'christmas', matches: ({ md }) => between(md, 1224, 1230) },
+  { id: 'oktoberfest', matches: ({ region, year, md }) => region === 'DE' && Object.hasOwn(oktoberfest, year) && between(md, ...oktoberfest[year]) },
+  { id: 'back-to-school', matches: ({ region, md }) => ['HU','US','CA','GB','FR'].includes(region) && between(md, 901, 907) },
+  { id: 'ramadan', matches: ({ region, year, md }) => region === 'SA' && year === 2026 && between(md, 218, 319) },
 ];
+export const seasonalIds = Object.freeze(events.map(({ id }) => id));
 
 // The caller injects an instant; locale and browser time zone never choose the calendar.
 export function seasonalTheme({ config, surface, now }) {
@@ -38,8 +77,10 @@ export function seasonalTheme({ config, surface, now }) {
     throw error;
   }
   const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
-  const event = events.find(({ matches }) => matches({
-    region: config.region, md: month * 100 + day, civil: Date.UTC(year, month - 1, day), year,
-  }));
+  const civil = Date.UTC(year, month - 1, day);
+  const context = { region: config.region, md: month * 100 + day, civil, year, month, day, weekday: new Date(civil).getUTCDay() };
+  const overrides = config.windows?.[year];
+  const event = events.find(({ id, matches }) => overrides && Object.hasOwn(overrides, id)
+    ? inWindow(overrides[id], year, civil) : matches(context));
   return event ? { id: event.id } : null;
 }
