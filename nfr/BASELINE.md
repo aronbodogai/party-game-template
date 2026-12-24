@@ -96,6 +96,9 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-UX-8 | Animated How to Play walkthrough | Use short, captioned, in-app scenes to demonstrate the first action, a worked round, and how the game ends and scores. Show what changes on screen as the player acts. | Review the scenes against `GAME_RULES.md` and watch a complete walkthrough at phone width. |
 | NFR-UX-9 | Walkthrough playback | Start paused. Provide keyboard-accessible play, pause, replay and scene selection.<!-- if narration --> Let players mute narration.<!-- endif --> Stop playback on close. Under `prefers-reduced-motion`, use static scene states with the same captions and controls. | Exercise playback, scene changes and close by keyboard. Repeat with reduced motion enabled. |
 <!-- endif -->
+<!-- if seasonal.enabled -->
+| NFR-UX-12 | Seasonal looks | On the days in `seasonal/CALENDAR.md` the game's small logo wears a version made for that day, on every screen that shows the logo, and a graphic made for that day replaces the landing page title. Two more parts are optional, for occasions they fit: a decoration under the header (a string of lights, a ribbon or a plain strip) and a moving overlay such as falling snow. Optional decorations take no clicks and never hide or resemble game information; an overlay is faint during a round, can be turned off, and does not move under `prefers-reduced-motion` | See the logo and the title graphic of every look on every screen that has them and in both themes; if there is an overlay, play a round with it on and repeat with reduced motion |
+<!-- endif -->
 
 ## Localization
 
