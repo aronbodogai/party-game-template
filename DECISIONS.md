@@ -17,6 +17,7 @@ Platform defaults carried over from Mystery Stock Market and Time Budget. They h
 - **Timers:** deadlines run from Durable Object alarms; clients show server time with an offset.
 - **Cleanup:** idle lobbies close after 30 minutes; finished rooms after 1 hour; every game has a hard time cap.
 - **Rate limits:** per IP (or agent account) with exact rolling limits; Cloudflare's built-in Rate Limiting binding is acceptable when a new Durable Object class would block branch previews.
+- **Hosting (owner's call, 2026-12-03):** every game is served from its own subdomain of `aroncreates.com`, by default `<slug>.aroncreates.com`, as a Workers custom domain (Wrangler creates the DNS record and certificate). `workers.dev` is off, so the subdomain is the only public URL. The renderer rejects any other domain.
 - **Local origin:** empty `PUBLIC_ORIGIN` in `.dev.vars` makes join links and QR codes use the request origin (localhost or LAN IP).
 - **TV pairing:** short-lived random 6-digit codes with collision retry; the room code stays in the TV URL so it reconnects after a reload.
 - **Language:** the host picks the game language in the lobby; from the countdown until the next lobby every screen uses it, so the whole table reads the same rule wording.

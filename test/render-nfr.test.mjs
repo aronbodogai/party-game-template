@@ -85,6 +85,16 @@ test('additions get their own section and cannot shadow baseline IDs', () => {
   assert.throws(() => render(baseline, p), /already exists/);
 });
 
+test('the game is hosted on one subdomain of aroncreates.com', () => {
+  const p = profile();
+  p.domain = 'bluff.aroncreates.com';
+  assert.match(render(baseline, p), /NFR-ENV-7 \| Hosting \| [^|]*`https:\/\/bluff\.aroncreates\.com`/);
+  for (const bad of ['bluff.example.com', 'aroncreates.com', 'a.b.aroncreates.com', 'Bluff.aroncreates.com', undefined]) {
+    p.domain = bad;
+    assert.throws(() => render(baseline, p), /subdomain of aroncreates\.com/, String(bad));
+  }
+});
+
 test('missing profile keys fail loudly', () => {
   const p = profile();
   delete p.players;

@@ -105,7 +105,17 @@ function applyOverrides(profile, text) {
   return body;
 }
 
+export const HOST_ZONE = 'aroncreates.com';
+
+function checkDomain(domain) {
+  const label = typeof domain === 'string' && domain.endsWith(`.${HOST_ZONE}`) ? domain.slice(0, -HOST_ZONE.length - 1) : '';
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) {
+    throw new Error(`game.profile.json domain must be one subdomain of ${HOST_ZONE}, e.g. "<slug>.${HOST_ZONE}"; got ${JSON.stringify(domain)}`);
+  }
+}
+
 export function render(baseline, profile) {
+  checkDomain(profile.domain);
   const noHeaderComment = baseline.replace(/<!--\r?\n[\s\S]*?-->\r?\n?/g, '');
   let text = conditionals(profile, noHeaderComment);
   text = placeholders(profile, text);

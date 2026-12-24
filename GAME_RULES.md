@@ -18,7 +18,7 @@
 - **Name:** TBD
 - **One-line pitch:** TBD
 - **Inspired by:** TBD (show, episode, game; credit only, nothing copied)
-- **Production domain:** TBD.aroncreates.com
+- **Production domain:** TBD.aroncreates.com (one subdomain of aroncreates.com; defaults to `<slug>.aroncreates.com`)
 
 ## 2. Table
 
