@@ -42,6 +42,14 @@ Overrides look like this in `game.profile.json`:
 3. In Claude Code, run `/new-game`. It checks credentials, asks about TBDs, fills the profile, renders the NFR, logs overrides in `DECISIONS.md`, and shows you the result before any code is written.
 4. Approve, then have the agent scaffold the app (`src/engine`, `src/shared`, `src/worker`, `src/client`) against the generated NFR: engine and `/mcp` tools first.
 
+## Seasonal accents (optional)
+
+The template has no game UI yet. For a new game's landing, lobby and TV waiting screen, opt in with `seasonal.enabled` in `game.profile.json`, and set the calendar region and IANA time zone. Leave the default `false` for an unchanged look. Import `seasonal/accents.css` and call `decorateSeason(cardElement, { config: profile.seasonal, surface, now })` from `seasonal/decorate.mjs` on the join card or similar wrapper. Pass a `Date` (for rooms, use the same server-adjusted clock as the rest of the UI), and refresh on surface changes and periodically while waiting so the accent expires at local midnight. Only `landing`, `lobby`, and `tv-waiting` are eligible. Calling the helper for any other surface clears the accent. Don't include preview controls in the public app.
+
+See [all 17 assets](seasonal/gallery.html) in a single static page (open it directly in a browser) and [calendar coverage](seasonal/CALENDAR.md) for regional dates, sourced years and instructions for supplying locally published dates. Windows are inclusive civil dates in the configured time zone. Only one theme can win; declaration order sets priority. Decorations never change scores, inputs or timing.
+
+Run `node scripts/preview-seasonal.mjs` and open http://127.0.0.1:4180/gallery to see the same assets, or http://127.0.0.1:4180 to test dates, regions, screens and opt-in. The template does not enable seasons in existing games.
+
 ## Definition of done
 
 A change is done when the gate passes **and** it was played to the end through the game's own MCP server by subagents. `/playtest` starts the dev server flow: you host through the `game-local` MCP server (`.mcp.json` → `http://localhost:5173/mcp`), 2–4 subagents each take a seat using only the MCP tools, and their reports (errors, rule confusion, hidden-info leaks, stuck rounds) are written to `playtests/YYYY-MM-DD-<topic>.md`. Blocking findings are fixed before merge.
