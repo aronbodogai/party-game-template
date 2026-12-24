@@ -108,6 +108,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-ENV-5 | Browsers | Latest two Chrome, Safari (iOS) and Firefox on phone and PC | Cross-browser smoke test |
 | NFR-ENV-6 | Offline LAN play | A party works with no internet: fonts, audio and scripts served locally | Disconnect the uplink and play a round |
 | NFR-ENV-7 | Hosting | From stage 2 the Worker serves `https://untitled.aroncreates.com` as a Workers custom domain on the `aroncreates.com` zone; `workers_dev` is off and `PUBLIC_ORIGIN` is `https://untitled.aroncreates.com` | After the first deploy, `https://untitled.aroncreates.com` loads with a valid certificate and join links and QR codes use it |
+| NFR-ENV-9 | Project tile | Once hosted (stage 2), the game has a tile on the projects page of `aroncreates.com`: name, one-sentence description, link to `https://untitled.aroncreates.com` and a screenshot with alt text and no real player names | Open the projects page and follow the tile to the game |
 
 ## Headless mode and AI-agent access (MCP)
 
