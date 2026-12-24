@@ -39,4 +39,4 @@ Radii: 10 px controls, 16 px panels, 24 px full sections. Spacing on a 4 px grid
 - **How to Play:** open on entering the room and keep reachable in the lobby and during play. Show written rules and, when enabled, captioned scenes that animate a worked round. See `NARRATION.md` for the scene plan and audio.
 - **Game:** TBD from the rules.
 - **Results:** ranking, tie-breaks explained, export for the host.
-- **TV (`/tv`):** pairing form, then the public board.
+- **TV (`/tv`):** a large QR code that the host's phone scans, with the code form beside it as a fallback, then the public board.
