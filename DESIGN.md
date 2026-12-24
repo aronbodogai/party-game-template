@@ -35,8 +35,8 @@ Radii: 10 px controls, 16 px panels, 24 px full sections. Spacing on a 4 px grid
 ## Screens
 
 - **Home:** premise, limits, create or join.
-- **Lobby:** room code centred; host reveals invite link + QR, pairs a TV, adds bots, picks the game language, starts.
+- **Lobby:** room code centred; host reveals invite link + QR, adds a TV with a camera button, adds bots, picks the game language, starts.
 - **How to Play:** open on entering the room and keep reachable in the lobby and during play. Show written rules and, when enabled, captioned scenes that animate a worked round. See `NARRATION.md` for the scene plan and audio.
 - **Game:** TBD from the rules.
 - **Results:** ranking, tie-breaks explained, export for the host.
-- **TV (`/tv`):** a large QR code that the host's phone scans, with the code form beside it as a fallback, then the public board.
+- **TV (`/tv`):** a large QR code that the host scans with the camera button or the phone's camera app, with the code form beside it as a fallback, then the public board.
