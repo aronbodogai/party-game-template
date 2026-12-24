@@ -28,6 +28,8 @@ test('conditions drop sections the game does not need', () => {
   assert.match(out, /\| NFR-MCP-7 \| Local only/);
   assert.doesNotMatch(out, /NFR-MCP-8/);
   assert.doesNotMatch(out, /Pair a TV/);
+  assert.doesNotMatch(out, /NFR-UX-13/);
+  assert.match(render(baseline, profile()), /\| NFR-UX-13 \| TV joins by scanning/);
 });
 
 test('How to Play keeps written rules and renders animation and narration independently', () => {

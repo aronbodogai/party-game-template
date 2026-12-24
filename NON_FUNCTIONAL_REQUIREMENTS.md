@@ -73,6 +73,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-UX-7 | Favicon | Transparent background, legible on light and dark tabs; 16, 32 and 48 px | Inspect the served icon on both surfaces |
 | NFR-UX-8 | Animated How to Play walkthrough | Use short, captioned, in-app scenes to demonstrate the first action, a worked round, and how the game ends and scores. Show what changes on screen as the player acts. | Review the scenes against `GAME_RULES.md` and watch a complete walkthrough at phone width. |
 | NFR-UX-9 | Walkthrough playback | Start paused. Provide keyboard-accessible play, pause, replay and scene selection. Let players mute narration. Stop playback on close. Under `prefers-reduced-motion`, use static scene states with the same captions and controls. | Exercise playback, scene changes and close by keyboard. Repeat with reduced motion enabled. |
+| NFR-UX-13 | TV joins by scanning | An unconnected TV shows a large QR code. Scanning it with the camera of the host's phone is all it takes: the TV joins the host's room by itself, with nothing to type. If the phone has no room yet, the TV joins the room it creates next. A typed code is only a fallback. The QR code never contains a credential | Browser test that opens the scanned link on the host's phone; one scan with a real phone camera |
 
 ## Localization
 
@@ -189,7 +190,7 @@ Each game records in `DECISIONS.md`: whether a person approves a qualified repor
 
 1. Open the LAN address on a phone and create a room.
 2. Scan the QR code on a second phone and join.
-3. Pair a TV and check it is readable from 3 m.
+3. Pair a TV by scanning its QR code and check it is readable from 3 m.
 4. Dismiss the rules gate; written rules stay reachable.
 5. Play three rounds with at least 2 seats.
 6. Lock a phone or drop Wi-Fi, reconnect, resume the same seat.
