@@ -146,6 +146,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 <!-- endif -->
 | NFR-ENV-7 | Hosting | From stage 2 the Worker serves `https://{{domain}}` as a Workers custom domain on the `aroncreates.com` zone; `workers_dev` is off and `PUBLIC_ORIGIN` is `https://{{domain}}` | After the first deploy, `https://{{domain}}` loads with a valid certificate and join links and QR codes use it |
 | NFR-ENV-9 | Project tile | Once hosted (stage 2), the game has a tile on the projects page of `aroncreates.com`: name, one-sentence description, link to `https://{{domain}}` and a screenshot with alt text and no real player names | Open the projects page and follow the tile to the game |
+| NFR-ENV-10 | Status page | At launch (stage 2) the owner decides whether the game goes on [status.aroncreates.com](https://status.aroncreates.com). If it does, its page and `https://{{domain}}/api/health` are checked there hourly, and both expect a 200 | `DECISIONS.md` records the choice; if the game is listed, both components show as operational |
 
 ## Headless mode and AI-agent access (MCP)
 
@@ -174,7 +175,7 @@ An AI agent can play a whole game with no browser, under the same rules and info
 | NFR-OBS-1 | Structured logs | One JSON line per room event with room code and round; no tokens or names | Read the dev log after a game |
 | NFR-OBS-2 | Replayable bugs | Host can export a finished game as seed + action log that replays exactly | Export + replay test |
 | NFR-OBS-3 | Client errors | Uncaught errors show a toast with a code and log the room code | Throw a test error in dev |
-| NFR-OBS-4 | Health view | Local-only `/api/health`; 404 in production | Hit it locally and in production |
+| NFR-OBS-4 | Health endpoint | Public `GET /api/health`, locally and in production: 200 when the Worker can reach a room Durable Object, 503 when it can't. No login, writes nothing, sends `cache-control: no-store`, and shows only the version and time | Worker test for the 200 and the 503; request it in production after the first deploy |
 
 <!-- if userReports -->
 ## Automatic handling of user reports

@@ -114,6 +114,14 @@ test('the game is hosted on one subdomain of aroncreates.com', () => {
   }
 });
 
+test('the health endpoint is public and the status page checks it on the game domain', () => {
+  const p = profile();
+  p.domain = 'bluff.aroncreates.com';
+  const out = render(baseline, p);
+  assert.match(out, /NFR-OBS-4 \| Health endpoint \| Public `GET \/api\/health`/);
+  assert.match(out, /NFR-ENV-10 \| Status page \| [^|]*`https:\/\/bluff\.aroncreates\.com\/api\/health`/);
+});
+
 test('missing profile keys fail loudly', () => {
   const p = profile();
   delete p.players;
