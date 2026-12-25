@@ -59,3 +59,11 @@ The renderer fails on unknown IDs, missing reasons, unresolved placeholders and 
 ## 5. Present
 
 Show the owner: the profile values, the overrides table from the bottom of `NON_FUNCTIONAL_REQUIREMENTS.md`, and the open questions left. Wait for approval before scaffolding the app (`src/engine`, `src/shared`, `src/worker`, `src/client`), which is major work. Plan the scaffold so the engine and the `/mcp` tools land first: the first milestone is done when subagents finish a game through MCP (`playtest` skill), before any browser UI. In `wrangler.jsonc`, serve the production domain as a Workers custom domain: `"routes": [{ "pattern": "<domain>", "custom_domain": true }]`, `"workers_dev": false`, and `PUBLIC_ORIGIN` = `https://<domain>` in the Cloudflare build variables.
+
+## 6. At launch (stage 2)
+
+Once the game is live on its domain:
+
+- Check that `https://<domain>/api/health` answers 200 (NFR-OBS-4).
+- Open the pull request for its tile on the projects page of `aroncreates.com` (NFR-ENV-9).
+- Ask the owner whether to add it to status.aroncreates.com (NFR-ENV-10), and record the answer in `DECISIONS.md`. If yes, open a pull request in `aronbodogai/status` as the Status page entry in `DECISIONS.md` describes.
